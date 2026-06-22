@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AITrustMark™ Demo</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: #0d1b2e;
+      --muted: #9fb3c8;
+      --text: #f5fbff;
+      --accent: #28d7ff;
+      --accent2: #7cf7c8;
+      --warning: #ffd166;
+      --border: rgba(255,255,255,.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(40,215,255,.16), transparent 28%),
+        linear-gradient(135deg, #050914, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr .75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: rgba(13, 27, 46, .88);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 28px 80px rgba(0,0,0,.32);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .main { padding: 28px; }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(124,247,200,.35);
+      background: rgba(124,247,200,.08);
+      color: var(--accent2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 64px);
+      letter-spacing: -.06em;
+      line-height: .95;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 680px;
+      line-height: 1.55;
+      margin: 16px 0 28px;
+    }
+
+    .diagnosis-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .patient-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .mini {
+      background: rgba(0,0,0,.18);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .prediction {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(40,215,255,.08);
+      border: 1px solid rgba(40,215,255,.25);
+    }
+
+    .prediction h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -.03em;
+    }
+
+    .prediction p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .score {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--warning) 0 68%, rgba(255,255,255,.1) 68% 100%);
+      position: relative;
+      font-weight: 900;
+      font-size: 28px;
+    }
+
+    .score::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      background: var(--card);
+      border-radius: 50%;
+    }
+
+    .score span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .action {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      min-height: 92px;
+    }
+
+    .action strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    .trust {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mark-wrap {
+      text-align: center;
+      padding: 12px 0 18px;
+    }
+
+    .scan-link {
+      display: inline-block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      border-radius: 28px;
+      padding: 10px;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .scan-link:hover {
+      transform: translateY(-2px);
+      background: rgba(40,215,255,.06);
+    }
+
+    .scan-link:focus {
+      outline: 3px solid rgba(40,215,255,.5);
+      outline-offset: 6px;
+    }
+
+    .butterfly {
+      width: 190px;
+      height: 145px;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 0 24px rgba(40,215,255,.38));
+    }
+
+    .trust-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .tm {
+      font-size: 13px;
+      vertical-align: super;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 8px auto 0;
+      max-width: 300px;
+    }
+
+    .scan-box {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    #qrcode {
+      background: white;
+      padding: 12px;
+      border-radius: 18px;
+      width: max-content;
+      margin: 0 auto 12px;
+    }
+
+    .scan-box small {
+      display: block;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .trust-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .trust-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.16);
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(40,215,255,.12);
+    }
+
+    .trust-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      padding: 24px;
+      z-index: 20;
+    }
+
+    .modal:target {
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-card {
+      max-width: 680px;
+      width: 100%;
+      background: #081525;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.48);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 6px;
+      font-size: 32px;
+    }
+
+    .modal-card p {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .close {
+      float: right;
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .facts {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .fact {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+    }
+
+    .fact strong {
+      color: var(--accent2);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 16px; }
+      .shell { grid-template-columns: 1fr; }
+      .patient-row, .actions { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .patient-row, .actions { grid-template-columns: 1fr; }
+      .prediction { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel main">
+      <div class="topline">
+        <div class="badge">Demo AI diagnosis prediction screen</div>
+        <div class="badge">Not for clinical use</div>
+      </div>
+
+      <h1>Sepsis Risk<br />Prediction</h1>
+      <p class="subtitle">
+        Prototype screen showing how a clinician might see a model prediction beside a visible
+        trust glyph. The AITrustMark™ is not the diagnosis. It is the model transparency layer.
+      </p>
+
+      <div class="diagnosis-card">
+        <div class="patient-row">
+          <div class="mini">
+            <div class="label">Age</div>
+            <div class="value">67</div>
+          </div>
+          <div class="mini">
+            <div class="label">Temp</div>
+            <div class="value">38.7°C</div>
+          </div>
+          <div class="mini">
+            <div class="label">Heart Rate</div>
+            <div class="value">112</div>
+          </div>
+          <div class="mini">
+            <div class="label">Lactate</div>
+            <div class="value">2.9</div>
+          </div>
+        </div>
+
+        <div class="prediction">
+          <div>
+            <h2>Predicted risk: Moderate to High</h2>
+            <p>
+              The model flags possible clinical deterioration within 6 hours.
+              Recommended action: clinician review, repeat vitals, evaluate infection source,
+              and follow local sepsis pathway.
+            </p>
+          </div>
+          <div class="score"><span>68%</span></div>
+        </div>
+
+        <div class="actions">
+          <div class="action"><strong>Suggested next step</strong>Review patient in clinical context before acting.</div>
+          <div class="action"><strong>Evidence context</strong>Prediction is a support signal, not a final diagnosis.</div>
+          <div class="action"><strong>Model status</strong>Scan or tap the AITrustMark™ butterfly.</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel trust">
+      <div>
+        <div class="mark-wrap">
+          <a class="scan-link" href="#trustmark" aria-label="Open AITrustMark transparency card">
+            <svg class="butterfly" viewBox="0 0 220 170" aria-label="AITrustMark butterfly glyph">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#28d7ff"/>
+                  <stop offset="100%" stop-color="#7cf7c8"/>
+                </linearGradient>
+              </defs>
+              <path d="M105 78 C75 20, 17 13, 20 66 C22 111, 62 118, 101 91" fill="none" stroke="url(#g1)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M115 78 C145 20, 203 13, 200 66 C198 111, 158 118, 119 91" fill="none" stroke="url(#g1)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M105 93 C70 119, 43 162, 86 158 C111 155, 111 117, 109 94" fill="none" stroke="#28d7ff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M115 93 C150 119, 177 162, 134 158 C109 155, 109 117, 111 94" fill="none" stroke="#7cf7c8" stroke-width="8" stroke-linecap="round"/>
+              <line x1="110" y1="72" x2="110" y2="143" stroke="white" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="110" cy="61" r="9" fill="white"/>
+              <path d="M103 53 C88 34, 72 31, 62 37" stroke="#28d7ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M117 53 C132 34, 148 31, 158 37" stroke="#7cf7c8" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="trust-title">AITrustMark<span class="tm">™</span></div>
+          </a>
+          <div class="hint">Tap the butterfly on desktop. Scan the QR with your phone to open the same transparency card.</div>
+        </div>
+
+        <div class="scan-box">
+          <div id="qrcode"></div>
+          <small>The QR opens the exact same AITrustMark™ transparency card as the butterfly glyph.</small>
+        </div>
+
+        <div class="trust-list">
+          <div class="trust-item">
+            <div class="icon">🕒</div>
+            <div><strong>Updated</strong><span>Last retrained March 2026. Local validation June 2026.</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="icon">👥</div>
+            <div><strong>Represented</strong><span>Adults 18 to 89. Regional dataset: Hispanic dominant, Non-Hispanic Black dominant, and White dominant subgroups reported.</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="icon">📡</div>
+            <div><strong>Monitored</strong><span>Monthly drift review with weekly alert thresholds.</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="icon">🏥</div>
+            <div><strong>Accountable</strong><span>Clinical AI Governance Committee at XYZ Hospital owns review and escalation.</span></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section id="trustmark" class="modal">
+    <div class="modal-card">
+      <a class="close" href="#">Close</a>
+      <h2>AITrustMark™ Transparency Card</h2>
+      <p>This is a prototype transparency layer for a clinical AI prediction model.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <strong>When was the model updated?</strong>
+          Last retrained March 2026. Local validation June 2026.
+        </div>
+
+        <div class="fact">
+          <strong>Were patients like this represented?</strong>
+          Training and validation reporting includes adult patients across Hispanic dominant, Non-Hispanic Black dominant, and White dominant subgroups. Local applicability should still be reviewed against the patient population served.
+        </div>
+
+        <div class="fact">
+          <strong>Is the model actively monitored?</strong>
+          Yes. Monthly drift review with weekly alert thresholds for performance degradation, calibration change, missingness, and alert burden.
+        </div>
+
+        <div class="fact">
+          <strong>Who is accountable if performance degrades?</strong>
+          Clinical AI Governance Committee at XYZ Hospital owns review, escalation, temporary suspension, and retraining decisions.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    const target = window.location.href.split('#')[0] + '#trustmark';
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: target,
+      width: 168,
+      height: 168,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
